@@ -11,11 +11,11 @@
 <meta property="og:description" content="Pool chemicals and equipment for resorts, hotels and private pools in Bulacan. Call or text 0991 883 9404.">
 <meta name="theme-color" content="#062A4A">
 <script>
-const deviceTheme=window.matchMedia('(prefers-color-scheme: dark)');
+
 let preference;
 try{preference=localStorage.getItem('belsi-theme')}catch{}
 function applyTheme(){
-  const dark=preference==='dark'||(preference!=='light'&&deviceTheme.matches);
+  const dark=preference==='dark';
   document.documentElement.dataset.theme=dark?'dark':'light';
   document.querySelector('meta[name="theme-color"]').content=dark?'#09233b':'#062a4a';
   const button=document.getElementById('theme');
@@ -25,7 +25,7 @@ function applyTheme(){
   }
 }
 applyTheme();
-deviceTheme.addEventListener('change',applyTheme);
+
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,700;0,800;0,900;1,900&family=Inter:wght@400;500;600;700&display=swap">
@@ -133,31 +133,10 @@ header .wrap{min-height:64px;gap:8px}.logo img{width:125px}
 
 <style>
 #cats{margin-top:0;position:relative;z-index:2}
-/* Match category tiles and product photos across the catalog. */
-:is([data-c="Chlorine"],[data-category="Chlorine"]){--accent:#095eb3;--tint:#d9edff}
-:is([data-c="Algae control"],[data-category="Algae control"]){--accent:#006551;--tint:#cef4e4}
-:is([data-c="Water balance"],[data-category="Water balance"]){--accent:#6044a1;--tint:#ece5ff}
-:is([data-c="Filtration"],[data-category="Filtration"]){--accent:#95520a;--tint:#ffedcc}
-:is([data-c="Testing"],[data-category="Testing"]){--accent:#9c345c;--tint:#ffe3ee}
-:is([data-c="Pumps & filters"],[data-category="Pumps & filters"]){--accent:#354f97;--tint:#e0e7ff}
-:is([data-c="Cleaning tools"],[data-category="Cleaning tools"]){--accent:#006477;--tint:#ccf3fa}
-:is([data-c="Accessories"],[data-category="Accessories"]){--accent:#9c4029;--tint:#ffe3d9}
-.tile,.card{--wash:var(--tint,#d9edff);--tone:var(--accent,#095eb3)}
-[data-theme=light] :is(.tile,.card){
-  --panel:var(--tone);
-  --ink:#fff;
-  color:var(--ink);
-  --soft:#fff;
-  --link:#fff;
-  --line:var(--tone);
-}
-[data-theme=light] .card details{border-color:#ffffff65}
-[data-theme=light] .card dl{background:#00182f42}
-[data-theme=light] .card .add[aria-pressed=false]{background:var(--yel);color:var(--navy)}
-[data-theme=light] .card .add:hover{box-shadow:inset 0 0 0 2px var(--navy)}
-[data-theme=light] .card :focus-visible{outline-color:#fff}
-[data-theme=light] .tile[aria-pressed=true]{outline:3px solid var(--tone);outline-offset:3px}
-[data-theme=dark] :is(.tile,.card){--line:#50748d}
+.tile,.card,#product{--tone:#075978;--wash:#d9edf5;--line:#b5ccda}
+[data-theme=light] :is(.tile,.card){--panel:#eaf3f8;--soft:#40596d}
+[data-theme=dark] :is(.tile,.card,#product){--line:#42627a}
+.tile[aria-pressed=true]{outline:2px solid var(--aqua);outline-offset:2px}
 .tiles{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px}
 .tile{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 8px 14px;border-radius:16px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;font:700 14px Montserrat,sans-serif;text-align:center;box-shadow:0 8px 20px rgba(6,42,74,.08);transition:transform .15s,box-shadow .15s}
 .tile:hover,.tile[aria-pressed=true]{border-color:var(--tone);transform:translateY(-3px);box-shadow:0 14px 28px rgba(6,42,74,.14)}
@@ -170,26 +149,46 @@ header .wrap{min-height:64px;gap:8px}.logo img{width:125px}
 <section id="cats" aria-label="Shop by category"><div class="wrap"><h2 style="margin:14px 0 20px;letter-spacing:-.035em">Browse by category</h2><div class="tiles" id="tiles"></div></div></section>
 
 <style>
-.grid{display:grid;align-items:start;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 4px 14px #062a4a09;transition:box-shadow .2s,border-color .2s}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.card{position:relative;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 4px 14px #062a4a09;transition:box-shadow .2s,border-color .2s}
 .card:hover,.card:focus-within{box-shadow:0 9px 24px #062a4a17;border-color:var(--field)}
 .card:target{outline:3px solid var(--aqua)}
-.card .pic{aspect-ratio:1.16;position:relative;isolation:isolate;padding:35px 10px 10px;background:radial-gradient(ellipse at 50% 60%,#fff 8%,var(--wash) 90%)}
+.card .pic{aspect-ratio:1.16;position:relative;isolation:isolate;padding:35px 10px 10px;background:radial-gradient(#fff 35%,#e1eef4);border-bottom:1px solid var(--line)}
 .card .pic img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
 .tag{position:absolute;top:12px;left:14px;display:flex;align-items:center;gap:7px;color:var(--tone);font:700 12px Inter,sans-serif}
 .tag::before{content:"";width:8px;height:8px;background:currentColor;border-radius:50%}
-.card .body{padding:16px;overflow-wrap:anywhere}
-.card .identity{min-height:6rem}
+.card .body{display:flex;flex:1;flex-direction:column;padding:16px;overflow-wrap:anywhere}
+.card .identity{flex:1;padding-bottom:12px}
 .card h3{font-size:18px;line-height:1.22;letter-spacing:-.025em}
 .card .type{margin-top:5px;font-size:14px;line-height:1.4;color:var(--soft)}
-.card details{border-top:1px solid var(--line);margin:8px 0}
-.card summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;min-height:44px;font-weight:600;font-size:14px;color:var(--link);list-style:none}
-.card summary::-webkit-details-marker{display:none}
-.card summary::after{content:"";width:7px;height:7px;margin-right:5px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px)}
-.card details[open] summary::after{transform:rotate(225deg)}
-.card .use{margin:0 0 12px;font-size:14px}
-.card dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:0 0 14px;padding:12px;border-radius:10px;background:var(--bg);font-size:13px;color:var(--soft)}
-.card dt{font-weight:600;color:var(--ink)}.card dd{margin:0}
+.view{display:flex;align-items:center;justify-content:space-between;background:none;border:0;border-top:1px solid var(--line);padding:0 3px 0 0;margin-bottom:6px;min-height:44px;color:var(--link);font:600 14px Inter,system-ui,sans-serif;cursor:pointer}
+.view::before{content:"";position:absolute;inset:0;z-index:1}
+.view::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg)}
+.card .foot{position:relative;z-index:2}
+html{scrollbar-gutter:stable}
+html:has(#product[open]){overflow:hidden}
+#product{width:min(92%,740px);max-width:100%;max-height:90dvh;padding:0;border:0;border-radius:20px;color:var(--ink);background:var(--panel);overscroll-behavior:contain}
+#product::backdrop{background:#02182db5}
+#product[open]{display:flex;flex-direction:column}
+.product-head,.product-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px}
+.product-head{background:var(--navy);color:white}
+.product-head h2{font-size:20px;overflow-wrap:anywhere}
+.product-head button{flex:none}
+.product-content{display:grid;grid-template-columns:40% 1fr;gap:22px;align-items:center;padding:22px;overflow:auto;overflow-wrap:anywhere}
+.product-content img{width:100%;height:clamp(160px,34vh,300px);object-fit:contain;background:white;border-radius:12px}
+.product-content b{color:var(--link)}
+.product-content p{margin:10px 0}
+.product-content dl{margin:0;font-size:14px}
+.product-content dl div{display:grid;grid-template-columns:32% 1fr;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.product-content dt{font-weight:600}
+.product-content dd{margin:0;color:var(--soft)}
+.product-actions{border-top:1px solid var(--line);padding-bottom:max(14px,env(safe-area-inset-bottom))}
+@media(max-width:620px){
+  #product{margin:auto 0 0;width:100%;border-radius:18px 18px 0 0}
+  .product-content{grid-template-columns:1fr;padding:16px;gap:14px;font-size:15px}
+  .product-content img{height:22dvh}
+  .product-head h2{font-size:17px}
+}
 .add{width:100%;min-height:46px;padding:4px;border-radius:10px;border:0;background:var(--navy);color:white;font:700 14px Inter,sans-serif;cursor:pointer}
 .add[aria-pressed=false]::before{content:"+";font-size:18px;vertical-align:-1px;margin-right:7px}
 .add[aria-pressed=true]{background:var(--wash);color:var(--tone)}
@@ -208,9 +207,9 @@ header .wrap{min-height:64px;gap:8px}.logo img{width:125px}
 .bar{flex-wrap:wrap;gap:8px}.search{order:-1}#filter{max-width:52%}#count{font-size:13px}
 .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .card .pic{aspect-ratio:.95;padding:28px 6px 6px}.tag{top:8px;left:10px;font-size:11px;gap:5px}
-.card .body{padding:12px}.card h3{font-size:15px}.card dl{display:block;padding:8px}.card dd{margin-bottom:6px}
-.card .type,.add{font-size:13px}.card .identity{min-height:5.4rem}
-.card summary{font-size:13px}
+.card .body{padding:12px}.card h3{font-size:15px}
+.card .type,.add{font-size:13px}
+.view{font-size:13px}
 .tile{overflow-wrap:anywhere}
  .search{width:100%}}
 </style>
@@ -379,6 +378,11 @@ footer .base{border-top:1px solid rgba(255,255,255,.08);padding-block:14px;font-
   <button type="button" id="open" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5H4v17h16V5h-4M8 3h8v4H8zM8 12h8M8 16h5"/></svg>Inquiry <b id="mobileCount" hidden></b></button>
   <a href="#contact"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Contact</a>
 </div>
+<dialog id="product" aria-labelledby="productName">
+  <div class="product-head"><h2 id="productName"></h2><button class="x" type="button" aria-label="Close product details" autofocus>?</button></div>
+  <div class="product-content"></div>
+  <div class="product-actions"></div>
+</dialog>
 <div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetT">
   <div class="panel">
     <div class="ph"><h2 id="sheetT">Your inquiry list</h2><button class="x" type="button" id="close" aria-label="Close inquiry list">×</button></div>
@@ -438,9 +442,23 @@ const pack=p=>p.spec.find(s=>s[0]==='Pack')?.[1];
 const addBtn=p=>`<button type="button" class="add" data-id="${p.id}" aria-pressed="${!!list[p.id]}">${list[p.id]?'Added ✓':'Add to inquiry'}</button>`;
 const card=p=>`<article class="card" data-category="${esc(p.cat)}" id="p-${p.id}">
  <div class="pic"><span class="tag">${esc(p.cat)}</span><img src="img/${p.id}.webp" alt="${esc(p.name)}" width="600" height="640" loading="lazy"></div>
- <div class="body"><div class="identity"><h3>${esc(p.name)}</h3><div class="type">${esc(p.type)}</div></div><details><summary>Details</summary><p class="use">${esc(p.use)}</p>
- <dl>${p.spec.map(s=>`<dt>${esc(s[0])}</dt><dd>${esc(s[1])}</dd>`).join('')}</dl></details>
+ <div class="body"><div class="identity"><h3>${esc(p.name)}</h3><div class="type">${esc(p.type)}</div></div><button class="view" type="button" data-product="${p.id}" aria-haspopup="dialog" aria-label="View details for ${esc(p.name)}">View details</button>
  <div class="foot">${addBtn(p)}</div></div></article>`;
+
+const product=$('#product');
+function showProduct(id){
+  const p=P.find(item=>item.id===id);
+  if(!p)return;
+  $('#productName').textContent=p.name;
+  $('.product-content').innerHTML=`<img src="img/${p.id}.webp" alt="${esc(p.name)}">
+    <div><b>${esc(p.type)}</b><p>${esc(p.use)}</p>
+    <dl>${p.spec.map(([label,value])=>`<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl></div>`;
+  $('.product-actions').innerHTML=addBtn(p);
+  product.showModal();
+  $('.product-content').scrollTop=0;
+}
+$('#product .x').onclick=()=>product.close();
+product.onclick=e=>{if(e.target===product)product.close()};
 
 $('#tiles').innerHTML=Object.entries(TILE).map(([c,id])=>`<button type="button" class="tile" data-c="${esc(c)}"><span><img src="img/${id}.webp" alt="" width="600" height="640"></span>${esc(c)}<small>${n(c)} product${n(c)===1?'':'s'}</small></button>`).join('');
 $('#filter').innerHTML='<option value="All">All categories</option>'+Object.keys(TILE).map(c=>`<option>${esc(c)}</option>`).join('');
@@ -502,7 +520,8 @@ document.addEventListener('click',e=>{
   const t=e.target.closest('[data-c]');
   if(t){e.preventDefault();pick(t.dataset.c);return}
   const link=e.target.closest('a[href^="#p-"]');
-  if(link){cat='All';$('#q').value='';render();$(link.hash).querySelector('details').open=true}
+  const view=e.target.closest('[data-product]');
+  if(link||view){e.preventDefault();showProduct(link?link.hash.slice(3):view.dataset.product);return}
   const a=e.target.closest('.add'); if(a){const id=a.dataset.id;if(list[id])delete list[id];else list[id]=1;save();syncList();return}
   const d=e.target.closest('[data-d]'); if(d){const id=d.dataset.id;list[id]=(list[id]||0)+Number(d.dataset.d);if(list[id]<=0)delete list[id];save();sheet();syncList();
     const next=document.querySelector(`[data-d="${d.dataset.d}"][data-id="${id}"]`);
